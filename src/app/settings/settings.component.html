@@ -1,0 +1,51 @@
+﻿<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      class="action-bar-title"
+      text="Settings"
+      colSpan="2"
+    ></Label>
+
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="settings-page">
+
+    <Label
+      text="Configuración de usuario"
+      class="settings-title"
+    ></Label>
+
+    <Label
+      text="Nombre de usuario"
+      class="settings-label"
+    ></Label>
+
+    <TextField
+      [(ngModel)]="username"
+      hint="Escribe tu nombre de usuario"
+      class="username-field"
+    ></TextField>
+
+    <Button
+      text="Guardar usuario"
+      (tap)="saveUsername()"
+      class="save-button"
+    ></Button>
+
+    <Label
+      [text]="'Usuario guardado: ' + username"
+      class="saved-user"
+      textWrap="true"
+    ></Label>
+
+  </StackLayout>
+</ScrollView>

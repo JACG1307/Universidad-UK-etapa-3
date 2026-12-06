@@ -1,0 +1,88 @@
+﻿<ActionBar title="Inicio"></ActionBar>
+
+<GridLayout rows="auto, auto, *" padding="14">
+  <StackLayout row="0" marginBottom="14">
+    <Label
+      [text]="'Hola, ' + username"
+      fontSize="22"
+      fontWeight="bold"
+      marginBottom="4"
+    ></Label>
+    <Label
+      text="Elementos marcados para leer ahora:"
+      fontSize="14"
+      color="#4b5563"
+      marginBottom="10"
+    ></Label>
+
+    <WrapLayout>
+      <Button
+        text="Ir a Búsqueda"
+        (tap)="goToSearch()"
+        backgroundColor="#2563eb"
+        color="#ffffff"
+        padding="8 12"
+        borderRadius="6"
+        marginRight="8"
+        marginBottom="6"
+      ></Button>
+      <Button
+        text="Favoritos"
+        (tap)="goToFavorites()"
+        backgroundColor="#d97706"
+        color="#ffffff"
+        padding="8 12"
+        borderRadius="6"
+        marginRight="8"
+        marginBottom="6"
+      ></Button>
+      <Button
+        text="Settings"
+        (tap)="goToSettings()"
+        backgroundColor="#4b5563"
+        color="#ffffff"
+        padding="8 12"
+        borderRadius="6"
+        marginBottom="6"
+      ></Button>
+    </WrapLayout>
+  </StackLayout>
+
+  <Label
+    row="1"
+    *ngIf="(readingNow$ | async)?.length === 0"
+    text="Aún no has seleccionado elementos en 'Leer ahora'. Guarda un favorito y pulsa 'Leer ahora'."
+    color="#6b7280"
+    textWrap="true"
+    marginTop="12"
+  ></Label>
+
+  <ScrollView row="2">
+    <StackLayout>
+      <GridLayout
+        *ngFor="let item of readingNow$ | async"
+        columns="*, auto"
+        padding="12"
+        borderBottomWidth="1"
+        borderBottomColor="#e5e7eb"
+      >
+        <StackLayout col="0" marginRight="8">
+          <Label [text]="item.title" fontWeight="bold" fontSize="16"></Label>
+          <Label [text]="item.author + ' • ' + item.category" fontSize="13" color="#6b7280"></Label>
+          <Label [text]="item.description" fontSize="13" color="#374151" textWrap="true"></Label>
+        </StackLayout>
+
+        <Button
+          col="1"
+          verticalAlignment="center"
+          text="Listo"
+          (tap)="onRemoveReadingNow(item.id)"
+          backgroundColor="#e5e7eb"
+          color="#111827"
+          padding="6 10"
+          borderRadius="6"
+        ></Button>
+      </GridLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

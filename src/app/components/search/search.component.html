@@ -1,0 +1,61 @@
+﻿<ActionBar title="Búsqueda"></ActionBar>
+
+<GridLayout rows="auto, auto, *" padding="12">
+  <GridLayout row="0" columns="*, auto" marginBottom="10">
+    <TextField
+      col="0"
+      [text]="searchText"
+      (textChange)="onTextChange($event)"
+      (returnPress)="onSearch()"
+      hint="Buscar por título o tema..."
+      padding="10"
+      borderWidth="1"
+      borderColor="#cccccc"
+      borderRadius="6"
+      marginRight="8"
+    ></TextField>
+
+    <Button
+      col="1"
+      text="Buscar"
+      (tap)="onSearch()"
+      backgroundColor="#2563eb"
+      color="#ffffff"
+      padding="10 16"
+      borderRadius="6"
+    ></Button>
+  </GridLayout>
+
+  <StackLayout row="1" marginBottom="8">
+    <Label *ngIf="isLoading" text="Buscando en el servidor..." color="#4b5563"></Label>
+    <Label *ngIf="errorMessage" [text]="errorMessage" color="#dc2626" textWrap="true"></Label>
+  </StackLayout>
+
+  <ScrollView row="2">
+    <StackLayout>
+      <GridLayout
+        *ngFor="let item of items"
+        columns="*, auto"
+        padding="12"
+        borderBottomWidth="1"
+        borderBottomColor="#e5e7eb"
+      >
+        <StackLayout col="0" marginRight="10">
+          <Label [text]="item.title" fontWeight="bold" fontSize="16"></Label>
+          <Label [text]="item.author + ' • ' + item.category" fontSize="13" color="#6b7280"></Label>
+          <Label [text]="item.description" fontSize="13" color="#374151" textWrap="true"></Label>
+        </StackLayout>
+
+        <Label
+          col="1"
+          verticalAlignment="center"
+          fontSize="24"
+          padding="8"
+          [text]="isFavorite(item.id, favorites$ | async) ? '★' : '☆'"
+          [color]="isFavorite(item.id, favorites$ | async) ? '#eab308' : '#6b7280'"
+          (tap)="onToggleFavorite(item)"
+        ></Label>
+      </GridLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

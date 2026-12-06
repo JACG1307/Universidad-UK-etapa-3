@@ -1,0 +1,33 @@
+﻿.page {
+  padding: 15;
+}
+
+.section-title {
+  font-size: 22;
+  font-weight: bold;
+  margin: 10 5 15 5;
+}
+
+.empty-message {
+  margin: 30;
+  text-align: center;
+  font-size: 17;
+}
+
+.reading-card {
+  margin: 8;
+  padding: 15;
+  background-color: #eeeeee;
+  border-radius: 10;
+}
+
+.book-title {
+  font-size: 19;
+  font-weight: bold;
+  margin-bottom: 6;
+}
+
+.reading-status {
+  margin-top: 8;
+  font-size: 14;
+}

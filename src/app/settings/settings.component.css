@@ -1,0 +1,29 @@
+﻿.settings-page {
+  padding: 20;
+}
+
+.settings-title {
+  font-size: 22;
+  font-weight: bold;
+  margin-bottom: 25;
+}
+
+.settings-label {
+  font-size: 16;
+  margin-bottom: 8;
+}
+
+.username-field {
+  margin-bottom: 15;
+  padding: 10;
+}
+
+.save-button {
+  margin-top: 10;
+  margin-bottom: 20;
+}
+
+.saved-user {
+  font-size: 16;
+  margin-top: 15;
+}

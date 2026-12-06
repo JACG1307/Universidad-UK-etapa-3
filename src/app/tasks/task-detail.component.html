@@ -1,0 +1,30 @@
+<ActionBar title="Detalle de tarea"></ActionBar>
+
+<StackLayout class="detail-page" *ngIf="task">
+
+  <Label
+    text="Detalle de la tarea"
+    class="detail-title"
+  ></Label>
+
+  <Label
+    [text]="task.title"
+    class="task-title"
+  ></Label>
+
+  <Label
+    [text]="task.description"
+    class="task-description"
+  ></Label>
+
+  <Label
+    [text]="task.completed ? 'Estado: Completada' : 'Estado: Pendiente'"
+    class="task-state"
+  ></Label>
+
+  <Button
+    text="Regresar"
+    (tap)="goBack()"
+  ></Button>
+
+</StackLayout>

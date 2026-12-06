@@ -1,0 +1,58 @@
+﻿<ActionBar title="Favoritos"></ActionBar>
+
+<StackLayout class="page">
+
+  <Label
+    *ngIf="favorites.length === 0"
+    text="No tienes favoritos guardados."
+    class="empty-message"
+  ></Label>
+
+  <ListView
+    [items]="favorites"
+    class="favorites-list"
+  >
+
+    <ng-template let-book="item">
+
+      <GridLayout
+        columns="*, auto, auto"
+        class="favorite-card"
+      >
+
+        <StackLayout col="0">
+
+          <Label
+            [text]="book.title"
+            class="book-title"
+          ></Label>
+
+          <Label
+            [text]="book.author"
+          ></Label>
+
+          <Label
+            [text]="book.category"
+          ></Label>
+
+        </StackLayout>
+
+        <Button
+          col="1"
+          text="Leer ahora"
+          (tap)="readNow(book)"
+        ></Button>
+
+        <Button
+          col="2"
+          text="★"
+          (tap)="removeFavorite(book)"
+        ></Button>
+
+      </GridLayout>
+
+    </ng-template>
+
+  </ListView>
+
+</StackLayout>

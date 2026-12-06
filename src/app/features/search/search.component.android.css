@@ -1,0 +1,20 @@
+﻿@import './search.component.css';
+
+.page-bg {
+  background-color: #f1f8e9;
+}
+
+.btn-category {
+  background-color: #2e7d32;
+  border-radius: 4;
+}
+
+.btn-detail {
+  background-color: #1b5e20;
+  border-radius: 4;
+}
+
+.btn-clear {
+  background-color: #388e3c;
+  border-radius: 4;
+}

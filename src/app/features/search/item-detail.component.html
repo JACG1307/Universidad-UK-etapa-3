@@ -1,0 +1,20 @@
+﻿<ActionBar title="Detalle del Elemento"></ActionBar>
+
+<StackLayout class="p-20 page-bg" *ngIf="item; else notFoundTpl">
+  <Label [text]="item.title" class="h2 font-weight-bold item-title"></Label>
+  <Label [text]="item.subtitle" class="body m-t-10 item-subtitle"></Label>
+  <Label [text]="'Categoría: ' + item.category" class="body m-t-12 item-category"></Label>
+  <Label
+    [text]="'Estado: ' + (item.completed ? 'Completado' : 'Pendiente')"
+    class="body m-t-8"
+  ></Label>
+
+  <Button text="Volver" (tap)="goBack()" class="btn-detail m-t-20"></Button>
+</StackLayout>
+
+<ng-template #notFoundTpl>
+  <StackLayout class="p-20 page-bg">
+    <Label text="Elemento no encontrado." class="body"></Label>
+    <Button text="Volver a búsqueda" (tap)="goBack()" class="btn-detail m-t-16"></Button>
+  </StackLayout>
+</ng-template>

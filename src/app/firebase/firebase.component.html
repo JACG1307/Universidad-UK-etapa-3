@@ -1,0 +1,59 @@
+﻿<ActionBar title="Firebase Messaging"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="page">
+
+    <Label
+      text="Integración con Firebase"
+      class="title"
+    ></Label>
+
+    <Label
+      text="Esta pantalla utiliza Firebase Cloud Messaging para identificar el dispositivo y recibir notificaciones."
+      textWrap="true"
+      class="description"
+    ></Label>
+
+    <Label
+      text="Estado"
+      class="section-title"
+    ></Label>
+
+    <Label
+      [text]="status"
+      textWrap="true"
+      class="status"
+    ></Label>
+
+    <Label
+      text="Token FCM del dispositivo"
+      class="section-title"
+    ></Label>
+
+    <TextView
+      [text]="token"
+      editable="false"
+      class="token"
+    ></TextView>
+
+    <Button
+      text="Actualizar token"
+      (tap)="refreshToken()"
+      class="primary-button"
+    ></Button>
+
+    <Label
+      text="Las notificaciones recibidas mientras la aplicación está activa se muestran mediante Toast."
+      textWrap="true"
+      class="info"
+    ></Label>
+
+    <Label
+      *ngIf="errorMessage"
+      [text]="errorMessage"
+      textWrap="true"
+      class="error"
+    ></Label>
+
+  </StackLayout>
+</ScrollView>

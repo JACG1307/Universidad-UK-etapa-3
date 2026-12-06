@@ -1,0 +1,43 @@
+.tasks-page {
+  padding: 20;
+}
+
+.page-title {
+  font-size: 26;
+  font-weight: bold;
+  margin-bottom: 8;
+}
+
+.platform-message {
+  font-size: 15;
+  margin-bottom: 18;
+}
+
+.task-card {
+  padding: 15;
+  margin-bottom: 12;
+  border-radius: 10;
+  background-color: #f1f1f1;
+}
+
+.task-status {
+  font-size: 25;
+  width: 45;
+  vertical-align: center;
+}
+
+.task-title {
+  font-size: 19;
+  font-weight: bold;
+}
+
+.task-description {
+  font-size: 14;
+  margin-top: 5;
+  color: #666666;
+}
+
+.drawer-button {
+  font-size: 22;
+  vertical-align: center;
+}

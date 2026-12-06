@@ -1,0 +1,70 @@
+﻿<ActionBar title="Biblioteca"></ActionBar>
+
+<StackLayout class="page">
+
+  <GridLayout
+    columns="*, auto"
+    class="search-area"
+  >
+
+    <TextField
+      col="0"
+      hint="Buscar libros..."
+      [(ngModel)]="searchText"
+    ></TextField>
+
+    <Button
+      col="1"
+      text="Buscar"
+      (tap)="searchBooks()"
+    ></Button>
+
+  </GridLayout>
+
+  <ActivityIndicator
+    [busy]="loading"
+  ></ActivityIndicator>
+
+  <ListView
+    [items]="books"
+    class="book-list"
+  >
+
+    <ng-template let-book="item">
+
+      <GridLayout
+        columns="*, auto"
+        class="book-card"
+      >
+
+        <StackLayout col="0">
+
+          <Label
+            [text]="book.title"
+            class="book-title"
+          ></Label>
+
+          <Label
+            [text]="'Autor: ' + book.author"
+          ></Label>
+
+          <Label
+            [text]="'Categoría: ' + book.category"
+          ></Label>
+
+        </StackLayout>
+
+        <Button
+          col="1"
+          [text]="isFavorite(book) ? '★' : '☆'"
+          class="favorite-button"
+          (tap)="toggleFavorite(book)"
+        ></Button>
+
+      </GridLayout>
+
+    </ng-template>
+
+  </ListView>
+
+</StackLayout>

@@ -1,0 +1,17 @@
+.tasks-page {
+  padding: 16;
+}
+
+.task-card {
+  margin-bottom: 10;
+  padding: 14;
+  border-radius: 8;
+}
+
+.task-title {
+  font-size: 18;
+}
+
+.platform-message {
+  font-size: 15;
+}

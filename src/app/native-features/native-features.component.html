@@ -1,0 +1,49 @@
+﻿<ActionBar title="Capacidades nativas"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="page">
+
+    <Label
+      text="Capacidades nativas del dispositivo"
+      class="title"
+    ></Label>
+
+    <Label
+      text="Este módulo integra cámara y funciones de compartir contenido mediante social-share."
+      textWrap="true"
+      class="description"
+    ></Label>
+
+    <Button
+      text="Compartir texto"
+      (tap)="shareText()"
+      class="primary-button"
+    ></Button>
+
+    <Button
+      text="Tomar fotografía"
+      (tap)="takePhoto()"
+      class="primary-button"
+    ></Button>
+
+    <Image
+      *ngIf="capturedImage"
+      [src]="capturedImage"
+      stretch="aspectFit"
+      class="photo"
+    ></Image>
+
+    <Button
+      text="Compartir fotografía"
+      (tap)="shareImage()"
+      class="primary-button"
+    ></Button>
+
+    <Label
+      [text]="status"
+      textWrap="true"
+      class="status"
+    ></Label>
+
+  </StackLayout>
+</ScrollView>

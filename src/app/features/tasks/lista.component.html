@@ -1,0 +1,22 @@
+﻿<ActionBar title="Lista de Tareas"></ActionBar>
+
+<GridLayout rows="auto, *" class="p-16 tasks-container">
+  <GridLayout row="0" columns="*, auto" class="m-b-12">
+    <TextField col="0" [(ngModel)]="newTaskTitle" hint="Nueva tarea..." class="input"></TextField>
+    <Button col="1" text="Agregar" (tap)="addTask()" class="btn btn-primary m-l-8"></Button>
+  </GridLayout>
+
+  <ScrollView row="1">
+    <StackLayout>
+      <GridLayout
+        *ngFor="let task of tasks$ | async; let i = index"
+        columns="auto, *"
+        class="p-12 task-row"
+        (tap)="toggleTask(task.id)"
+      >
+        <Label col="0" [text]="task.completed ? '[✓] ' : '[ ] '" class="body"></Label>
+        <Label col="1" [text]="(i + 1) + '. ' + task.title" class="body"></Label>
+      </GridLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

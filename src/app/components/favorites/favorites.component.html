@@ -1,0 +1,48 @@
+﻿<ActionBar title="Favoritos"></ActionBar>
+
+<GridLayout rows="*" padding="12">
+  <Label
+    *ngIf="(favorites$ | async)?.length === 0"
+    text="Aún no tienes elementos en favoritos. Ve a Búsqueda y toca la estrella."
+    textWrap="true"
+    verticalAlignment="center"
+    horizontalAlignment="center"
+    color="#6b7280"
+  ></Label>
+
+  <ScrollView>
+    <StackLayout>
+      <StackLayout
+        *ngFor="let item of favorites$ | async"
+        padding="12"
+        borderBottomWidth="1"
+        borderBottomColor="#e5e7eb"
+      >
+        <Label [text]="item.title" fontWeight="bold" fontSize="16"></Label>
+        <Label [text]="item.author + ' • ' + item.category" fontSize="13" color="#6b7280" marginBottom="4"></Label>
+        <Label [text]="item.description" fontSize="13" color="#374151" textWrap="true" marginBottom="8"></Label>
+
+        <StackLayout orientation="horizontal">
+          <Button
+            text="Leer ahora"
+            (tap)="onReadNow(item)"
+            backgroundColor="#16a34a"
+            color="#ffffff"
+            padding="8 14"
+            borderRadius="6"
+            marginRight="8"
+          ></Button>
+
+          <Button
+            text="Quitar"
+            (tap)="onRemoveFavorite(item)"
+            backgroundColor="#e5e7eb"
+            color="#1f2937"
+            padding="8 12"
+            borderRadius="6"
+          ></Button>
+        </StackLayout>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

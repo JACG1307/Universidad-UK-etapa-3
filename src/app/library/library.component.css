@@ -1,0 +1,24 @@
+﻿.page {
+  padding: 15;
+}
+
+.search-area {
+  margin-bottom: 12;
+}
+
+.book-card {
+  margin: 8;
+  padding: 15;
+  background-color: #eeeeee;
+  border-radius: 10;
+}
+
+.book-title {
+  font-size: 19;
+  font-weight: bold;
+  margin-bottom: 8;
+}
+
+.favorite-button {
+  font-size: 28;
+}

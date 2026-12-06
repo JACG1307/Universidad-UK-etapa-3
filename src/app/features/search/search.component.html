@@ -1,0 +1,84 @@
+﻿<ActionBar title="Búsqueda y Catálogo"></ActionBar>
+
+<GridLayout rows="auto, auto, *" class="p-12 page-bg">
+  <GridLayout row="0" columns="*, auto, auto" class="m-b-6">
+    <TextField
+      col="0"
+      #searchInput="ngModel"
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="onSearchQueryChange($event)"
+      [minQueryLength]="3"
+      hint="Buscar (mín. 3 letras)..."
+      class="search-input"
+    ></TextField>
+
+    <Button
+      col="1"
+      [text]="isRefreshing ? '...' : 'Refresh'"
+      (tap)="onRefreshList($event)"
+      class="btn-category m-l-6"
+    ></Button>
+
+    <Button
+      col="2"
+      text="Limpiar"
+      (tap)="clearSearch()"
+      class="btn-clear m-l-6"
+    ></Button>
+  </GridLayout>
+
+  <StackLayout row="1" class="m-b-8">
+    <Label
+      *ngIf="searchInput.invalid && searchInput.errors?.['minQueryLength']"
+      [text]="'Escribe al menos ' + searchInput.errors?.['minQueryLength'].requiredLength + ' caracteres para filtrar con precisión.'"
+      class="validation-error"
+    ></Label>
+
+    <Label [text]="statusMessage" class="item-category m-t-4"></Label>
+
+    <Label
+      *ngIf="isAndroidPlatform"
+      text="Modo Android activo (isAndroid = true) • Doble tap: completar • Mantener: detalle"
+      class="android-badge m-t-4"
+    ></Label>
+  </StackLayout>
+
+  <ListView row="2" [items]="filteredItems$ | async" class="items-list">
+    <ng-template let-item="item">
+      <FlexboxLayout
+        flexDirection="row"
+        justifyContent="space-between"
+        alignItems="center"
+        class="item-row"
+        (doubleTap)="onItemDoubleTap(item, $event)"
+        (longPress)="onItemLongPress(item, $event)"
+      >
+        <FlexboxLayout
+          flexDirection="column"
+          class="item-info"
+          (tap)="navigateToDetail(item)"
+        >
+          <Label
+            [text]="(item.completed ? '✓ ' : '• ') + item.title"
+            class="item-title"
+          ></Label>
+          <Label [text]="item.subtitle" class="item-subtitle"></Label>
+          <Label [text]="'Categoría: ' + item.category" class="item-category"></Label>
+        </FlexboxLayout>
+
+        <FlexboxLayout flexDirection="row" alignItems="center">
+          <Button
+            text="Cat"
+            (tap)="openCategoryDialog(item, $event)"
+            class="btn-category m-r-6"
+          ></Button>
+          <Button
+            text="Ver"
+            (tap)="navigateToDetail(item)"
+            class="btn-detail"
+          ></Button>
+        </FlexboxLayout>
+      </FlexboxLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

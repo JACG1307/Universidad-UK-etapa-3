@@ -1,0 +1,9 @@
+﻿<ActionBar title="Inicio"></ActionBar>
+
+<StackLayout class="p-20 tasks-container">
+  <Label [text]="title" class="h2 font-weight-bold tasks-title"></Label>
+  <Label [text]="platformStatus" class="body m-t-10"></Label>
+  <Label *ngIf="androidOnlyVar" [text]="androidOnlyVar" class="body m-t-8 android-highlight"></Label>
+  <Label [text]="'Tareas actuales: ' + totalTasks" class="body m-t-12"></Label>
+  <Button text="Ir a Lista" nsRouterLink="/tasks/lista" class="btn btn-primary m-t-20"></Button>
+</StackLayout>

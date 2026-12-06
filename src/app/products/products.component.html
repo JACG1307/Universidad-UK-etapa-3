@@ -1,0 +1,109 @@
+<ActionBar title="Productos"></ActionBar>
+
+<StackLayout class="page">
+
+  <GridLayout columns="*, auto" class="search-area">
+
+    <TextField
+      col="0"
+      hint="Buscar producto..."
+      [(ngModel)]="searchText"
+      appMinSearchLength
+      (textChange)="searchProducts()"
+    ></TextField>
+
+    <Button
+      col="1"
+      text="↻"
+      class="refresh-button"
+      (tap)="animateButton($event)"
+    ></Button>
+
+  </GridLayout>
+
+  <Label
+    *ngIf="searchText.length > 0 && searchText.length < 3"
+    text="Escribe al menos 3 caracteres para buscar."
+    class="validation-message"
+  ></Label>
+
+  <PullToRefresh (refresh)="refreshList($event)">
+
+    <ListView
+      [items]="filteredProducts"
+      class="product-list"
+      separatorColor="transparent"
+    >
+
+      <ng-template let-product="item">
+
+        <GridLayout
+          rows="auto, auto"
+          columns="90, *, auto"
+          class="product-card"
+          (tap)="onProductTap(product)"
+          (longPress)="onLongPress(product)"
+        >
+
+          <Image
+            row="0"
+            col="0"
+            [src]="'~/assets/product-logo.png'"
+            stretch="aspectFit"
+            class="product-image"
+          ></Image>
+
+          <FlexboxLayout
+            row="0"
+            col="1"
+            flexDirection="column"
+            class="product-info"
+          >
+
+            <Label
+              [text]="product.name"
+              class="product-name"
+            ></Label>
+
+            <Label
+              [text]="product.description"
+              textWrap="true"
+              class="product-description"
+            ></Label>
+
+            <Label
+              [text]="'Categoría: ' + product.category"
+              class="product-category"
+            ></Label>
+
+            <Label
+              [text]="'$' + product.price"
+              class="product-price"
+            ></Label>
+
+          </FlexboxLayout>
+
+          <Button
+            row="0"
+            col="2"
+            text="⚙"
+            class="category-button"
+            (tap)="chooseCategory(product)"
+          ></Button>
+
+          <Label
+            row="1"
+            colSpan="3"
+            text="Tap: detalle   |   Long press: mensaje"
+            class="gesture-hint"
+          ></Label>
+
+        </GridLayout>
+
+      </ng-template>
+
+    </ListView>
+
+  </PullToRefresh>
+
+</StackLayout>

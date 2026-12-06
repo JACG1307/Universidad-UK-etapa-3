@@ -1,0 +1,70 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      class="action-bar-title"
+      text="Mis Tareas"
+      col="1"
+    ></Label>
+
+    <Label
+      class="fas drawer-button"
+      text="&#xf0c9;"
+      (tap)="onDrawerButtonTap()"
+      col="0"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="tasks-page">
+
+    <Label
+      class="page-title"
+      text="Lista de tareas"
+    ></Label>
+
+    <Label
+      class="platform-message"
+      [text]="platformMessage"
+    ></Label>
+
+    <StackLayout class="task-list">
+
+      <GridLayout
+        *ngFor="let task of tasks"
+        columns="auto, *"
+        rows="auto, auto"
+        class="task-card"
+        (tap)="onTaskTap(task)"
+      >
+
+        <Label
+          col="0"
+          row="0"
+          [text]="task.completed ? '✓' : '○'"
+          class="task-status"
+          (tap)="toggleTask(task)"
+        ></Label>
+
+        <Label
+          col="1"
+          row="0"
+          [text]="task.title"
+          class="task-title"
+        ></Label>
+
+        <Label
+          col="1"
+          row="1"
+          [text]="task.description"
+          class="task-description"
+        ></Label>
+
+      </GridLayout>
+
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

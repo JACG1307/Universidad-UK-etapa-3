@@ -1,0 +1,18 @@
+﻿.tasks-container {
+  background-color: #f1f8e9;
+}
+
+.tasks-title {
+  color: #1b5e20;
+}
+
+.android-highlight {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.btn {
+  background-color: #2e7d32;
+  color: #ffffff;
+  border-radius: 4;
+}

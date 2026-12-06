@@ -1,0 +1,60 @@
+﻿<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      class="action-bar-title"
+      text="Home"
+      colSpan="2"
+    ></Label>
+
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page">
+
+    <Label
+      text="Libros para leer ahora"
+      class="section-title"
+    ></Label>
+
+    <Label
+      *ngIf="(readingNow$ | async)?.length === 0"
+      text="Selecciona un libro desde Favoritos con el botón Leer ahora."
+      class="empty-message"
+      textWrap="true"
+    ></Label>
+
+    <StackLayout
+      *ngFor="let book of (readingNow$ | async)"
+      class="reading-card"
+    >
+
+      <Label
+        [text]="book.title"
+        class="book-title"
+      ></Label>
+
+      <Label
+        [text]="'Autor: ' + book.author"
+      ></Label>
+
+      <Label
+        [text]="'Categoría: ' + book.category"
+      ></Label>
+
+      <Label
+        text="Este libro está seleccionado para lectura."
+        class="reading-status"
+      ></Label>
+
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

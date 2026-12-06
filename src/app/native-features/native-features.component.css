@@ -1,0 +1,32 @@
+﻿.page {
+  padding: 20;
+}
+
+.title {
+  font-size: 24;
+  font-weight: bold;
+  margin-bottom: 12;
+}
+
+.description {
+  font-size: 15;
+  margin-bottom: 20;
+}
+
+.primary-button {
+  margin-top: 8;
+  margin-bottom: 8;
+}
+
+.photo {
+  width: 280;
+  height: 280;
+  margin-top: 15;
+  margin-bottom: 15;
+}
+
+.status {
+  font-size: 15;
+  margin-top: 15;
+  text-align: center;
+}

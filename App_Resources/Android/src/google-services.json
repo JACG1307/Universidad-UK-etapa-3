@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "529772178375",
+    "project_id": "miproyectonativescript",
+    "storage_bucket": "miproyectonativescript.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:529772178375:android:e3f65c22b0c64c854a07e2",
+        "android_client_info": {
+          "package_name": "org.nativescript.MiProyecto"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhVEqApHMEgX_qXgBIX5esIg8U9NfDZfM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

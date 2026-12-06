@@ -1,0 +1,12 @@
+﻿.tasks-container {
+  background-color: #ffffff;
+}
+
+.tasks-title {
+  color: #212121;
+}
+
+.task-row {
+  border-bottom-width: 1;
+  border-bottom-color: #e0e0e0;
+}
